@@ -24,42 +24,44 @@ A full-stack MERN application for managing a digital book collection. Users can 
 
 ## Project Structure
 
-    Library-Management-System-using-MERN/
-    ├── Backend/
-    │   ├── config/
-    │   │   └── db.js
-    │   ├── controllers/
-    │   │   ├── authcontroller.js
-    │   │   └── bookController.js
-    │   ├── middleware/
-    │   │   └── authMiddleware.js
-    │   ├── models/
-    │   │   ├── Book.js
-    │   │   └── User.js
-    │   ├── routes/
-    │   │   ├── authroutes.js
-    │   │   └── bookRoutes.js
-    │   ├── server.js
-    │   └── package.json
-    │
-    ├── Frontend/
-    │   ├── src/
-    │   │   ├── api/
-    │   │   ├── components/
-    │   │   ├── context/
-    │   │   ├── pages/
-    │   │   ├── routes/
-    │   │   └── services/
-    │   └── package.json
-    │
-    ├── screenshots/
-    │   ├── login.jpg
-    │   ├── dashboard.jpg
-    │   └── book.jpg
-    │
-    ├── .gitignore
-    ├── LICENSE
-    └── README.md
+```text
+Library-Management-System-using-MERN/
+├── Backend/
+│   ├── config/
+│   │   └── db.js
+│   ├── controllers/
+│   │   ├── authcontroller.js
+│   │   └── bookController.js
+│   ├── middleware/
+│   │   └── authMiddleware.js
+│   ├── models/
+│   │   ├── Book.js
+│   │   └── User.js
+│   ├── routes/
+│   │   ├── authroutes.js
+│   │   └── bookRoutes.js
+│   ├── server.js
+│   └── package.json
+│
+├── Frontend/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── routes/
+│   │   └── services/
+│   └── package.json
+│
+├── screenshots/
+│   ├── login.jpg
+│   ├── dashboard.jpg
+│   └── book.jpg
+│
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
 ## Prerequisites
 
@@ -71,25 +73,33 @@ A full-stack MERN application for managing a digital book collection. Users can 
 
 ### 1. Clone the repository
 
-    git clone https://github.com/neemo13/Library-Management-System-using-MERN.git
-    cd Library-Management-System-using-MERN
+```bash
+git clone https://github.com/neemo13/Library-Management-System-using-MERN.git
+cd Library-Management-System-using-MERN
+```
 
 ### 2. Configure the backend
 
-    cd Backend
-    npm install
+```bash
+cd Backend
+npm install
+```
 
 Create a `.env` file inside the `Backend` directory:
 
-    PORT=5000
-    MONGO_URI=your_mongodb_connection_string
-    JWT_SECRET=your_secure_random_secret
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_random_secret
+```
 
 Use your own MongoDB connection string and a secure random JWT secret. Do not commit your `.env` file or expose database credentials.
 
 Start the backend:
 
-    npm run dev
+```bash
+npm run dev
+```
 
 The backend runs at `http://localhost:5000`.
 
@@ -97,16 +107,22 @@ The backend runs at `http://localhost:5000`.
 
 Open another terminal from the project root:
 
-    cd Frontend
-    npm install
+```bash
+cd Frontend
+npm install
+```
 
 Create a `.env` file inside the `Frontend` directory:
 
-    VITE_API_BASE_URL=http://localhost:5000
+```env
+VITE_API_BASE_URL=http://localhost:5000
+```
 
 Start the frontend:
 
-    npm run dev
+```bash
+npm run dev
+```
 
 Open the local URL displayed by Vite, usually `http://localhost:5173`.
 
