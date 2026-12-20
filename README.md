@@ -178,7 +178,60 @@ Suggested screenshots:
 
 ## Development Notes
 
-Document the actual development activities completed using the Code0 VS Code extension for this assessment. Include the prompts or tasks, the changes made, and how each change was verified.
+## CodeZero-Assisted Development
+
+CodeZero was used as an AI-assisted code review tool to analyze the existing Library Management System. The following activities were performed on December 20, 2026.
+
+### Activity 1: Architecture Analysis
+
+**Objective:** Understand the application architecture and the flow of data between the frontend, backend, and database.
+
+**Prompt:** Analyze the MERN architecture, frontend-backend communication, JWT authentication, and book CRUD workflow.
+
+**Findings:**
+- Identified the MongoDB models and Express API structure.
+- Traced Axios requests from React to backend API endpoints.
+- Reviewed JWT-based authentication and protected routes.
+- Mapped book creation, retrieval, updating, and deletion.
+
+**Outcome:** Obtained a clear overview of the existing application architecture and its major components.
+
+### Activity 2: Security Review
+
+**Objective:** Identify potential security weaknesses in authentication, authorization, and API handling.
+
+**Prompt:** Review JWT authentication, password hashing, environment variables, protected routes, input validation, and CORS configuration.
+
+**Findings:**
+- Identified missing login rate limiting.
+- Reviewed JWT storage in browser localStorage.
+- Identified opportunities to improve server-side validation.
+- Reviewed token expiration and revocation limitations.
+- Confirmed environment files were ignored by Git and were not tracked in the repository.
+
+**Outcome:** Identified security improvements and documented recommended mitigations.
+
+### Activity 3: Reliability and Testing Review
+
+**Objective:** Identify edge cases and gaps in backend error handling and frontend reliability.
+
+**Prompt:** Review authentication and book management workflows, API errors, ObjectId handling, request validation, frontend states, and missing automated tests.
+
+**Findings:**
+- Identified invalid MongoDB ObjectId handling issues.
+- Reviewed empty and partial update requests.
+- Identified incomplete server-side validation.
+- Reviewed malformed authentication requests.
+- Identified missing automated test coverage.
+- Reviewed frontend loading, error, and empty states.
+
+**Outcome:** Created a list of recommended reliability improvements and high-priority test cases.
+
+### Scope of AI Assistance
+
+CodeZero was used for codebase analysis and recommendations. These three review activities did not automatically modify project files. Findings were reviewed separately, and no suggested change is claimed as implemented unless independently verified.
+
+
 
 ## Future Improvements
 
