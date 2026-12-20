@@ -24,37 +24,42 @@ A full-stack MERN application for managing a digital book collection. Users can 
 
 ## Project Structure
 
-```text
-library-management-system/
-├── Backend/
-│   ├── config/
-│   │   └── db.js
-│   ├── controllers/
-│   │   ├── authcontroller.js
-│   │   └── bookController.js
-│   ├── middleware/
-│   │   └── authMiddleware.js
-│   ├── models/
-│   │   ├── Book.js
-│   │   └── User.js
-│   ├── routes/
-│   │   ├── authroutes.js
-│   │   └── bookRoutes.js
-│   ├── server.js
-│   └── package.json
-│
-├── Frontend/
-│   ├── src/
-│   │   ├── api/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   ├── routes/
-│   │   └── services/
-│   └── package.json
-│
-└── README.md
-```
+    Library-Management-System-using-MERN/
+    ├── Backend/
+    │   ├── config/
+    │   │   └── db.js
+    │   ├── controllers/
+    │   │   ├── authcontroller.js
+    │   │   └── bookController.js
+    │   ├── middleware/
+    │   │   └── authMiddleware.js
+    │   ├── models/
+    │   │   ├── Book.js
+    │   │   └── User.js
+    │   ├── routes/
+    │   │   ├── authroutes.js
+    │   │   └── bookRoutes.js
+    │   ├── server.js
+    │   └── package.json
+    │
+    ├── Frontend/
+    │   ├── src/
+    │   │   ├── api/
+    │   │   ├── components/
+    │   │   ├── context/
+    │   │   ├── pages/
+    │   │   ├── routes/
+    │   │   └── services/
+    │   └── package.json
+    │
+    ├── screenshots/
+    │   ├── login.jpg
+    │   ├── dashboard.jpg
+    │   └── book.jpg
+    │
+    ├── .gitignore
+    ├── LICENSE
+    └── README.md
 
 ## Prerequisites
 
@@ -66,62 +71,44 @@ library-management-system/
 
 ### 1. Clone the repository
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd library-management-system
-```
+    git clone https://github.com/neemo13/Library-Management-System-using-MERN.git
+    cd Library-Management-System-using-MERN
 
 ### 2. Configure the backend
 
-```bash
-cd Backend
-npm install
-```
+    cd Backend
+    npm install
 
 Create a `.env` file inside the `Backend` directory:
 
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secure_random_secret
-```
+    PORT=5000
+    MONGO_URI=your_mongodb_connection_string
+    JWT_SECRET=your_secure_random_secret
 
-Do not commit your `.env` file or expose database credentials.
+Use your own MongoDB connection string and a secure random JWT secret. Do not commit your `.env` file or expose database credentials.
 
 Start the backend:
 
-```bash
-npm run dev
-```
+    npm run dev
 
-The backend runs at:
-
-`http://localhost:5000`
+The backend runs at `http://localhost:5000`.
 
 ### 3. Configure the frontend
 
-Open another terminal:
+Open another terminal from the project root:
 
-```bash
-cd Frontend
-npm install
-```
+    cd Frontend
+    npm install
 
-Create a `.env` file inside `Frontend`:
+Create a `.env` file inside the `Frontend` directory:
 
-```env
-VITE_API_BASE_URL=http://localhost:5000
-```
+    VITE_API_BASE_URL=http://localhost:5000
 
 Start the frontend:
 
-```bash
-npm run dev
-```
+    npm run dev
 
-Open the local URL displayed by Vite, usually:
-
-`http://localhost:5173`
+Open the local URL displayed by Vite, usually `http://localhost:5173`.
 
 ## API Endpoints
 
@@ -154,7 +141,7 @@ Each book contains:
 
 ## Testing Performed
 
-The application was run locally with MongoDB Atlas and the following workflows were manually tested:
+The application was run locally with MongoDB Atlas. The following workflows were manually tested:
 
 - Backend and database connection
 - User registration through the API
@@ -164,19 +151,21 @@ The application was run locally with MongoDB Atlas and the following workflows w
 - Searching for books
 - Deleting a book
 
+These were manual functional checks; automated test coverage has not yet been implemented.
+
 ## Screenshots
 
-Add screenshots of the actual running application in a `screenshots/` directory and link them here.
+### Login Page
 
-Suggested screenshots:
+![Login Page](screenshots/login.jpg)
 
-1. Login page
-2. Books dashboard
-3. Add book form
-4. Edit book form
-5. Search results
+### Dashboard
 
-## Development Notes
+![Dashboard](screenshots/dashboard.jpg)
+
+### Book Management
+
+![Book Management](screenshots/book.jpg)
 
 ## CodeZero-Assisted Development
 
@@ -189,6 +178,7 @@ CodeZero was used as an AI-assisted code review tool to analyze the existing Lib
 **Prompt:** Analyze the MERN architecture, frontend-backend communication, JWT authentication, and book CRUD workflow.
 
 **Findings:**
+
 - Identified the MongoDB models and Express API structure.
 - Traced Axios requests from React to backend API endpoints.
 - Reviewed JWT-based authentication and protected routes.
@@ -203,6 +193,7 @@ CodeZero was used as an AI-assisted code review tool to analyze the existing Lib
 **Prompt:** Review JWT authentication, password hashing, environment variables, protected routes, input validation, and CORS configuration.
 
 **Findings:**
+
 - Identified missing login rate limiting.
 - Reviewed JWT storage in browser localStorage.
 - Identified opportunities to improve server-side validation.
@@ -218,6 +209,7 @@ CodeZero was used as an AI-assisted code review tool to analyze the existing Lib
 **Prompt:** Review authentication and book management workflows, API errors, ObjectId handling, request validation, frontend states, and missing automated tests.
 
 **Findings:**
+
 - Identified invalid MongoDB ObjectId handling issues.
 - Reviewed empty and partial update requests.
 - Identified incomplete server-side validation.
@@ -231,8 +223,6 @@ CodeZero was used as an AI-assisted code review tool to analyze the existing Lib
 
 CodeZero was used for codebase analysis and recommendations. These three review activities did not automatically modify project files. Findings were reviewed separately, and no suggested change is claimed as implemented unless independently verified.
 
-
-
 ## Future Improvements
 
 - Frontend registration page
@@ -243,17 +233,6 @@ CodeZero was used for codebase analysis and recommendations. These three review 
 
 ---
 
-**Project:** Library Management System
-**Architecture:** MERN Stack
+**Project:** Library Management System  
+**Architecture:** MERN Stack  
 **Status:** Locally running; core authentication and book-management workflows manually tested.
-
-## Screenshots
-
-### Login Page
-![Login Page](screenshots/login.jpg)
-
-### Dashboard
-![Dashboard](screenshots/dashboard.jpg)
-
-### Book Management
-![Book Management](screenshots/book.jpg)
