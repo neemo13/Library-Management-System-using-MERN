@@ -157,17 +157,24 @@ Each book contains:
 
 ## Testing Performed
 
-The application was run locally with MongoDB Atlas. The following workflows were manually tested:
+The application was run locally with MongoDB Atlas. The following workflows were manually verified:
 
-- Backend and database connection
+- Backend startup and database connection
 - User registration through the API
 - User login and JWT authentication
-- Adding a book
-- Editing a book
-- Searching for books
-- Deleting a book
+- Access to protected book-management routes
+- Adding, editing, searching, and deleting books
+- Logout and subsequent login
 
-These were manual functional checks; automated test coverage has not yet been implemented.
+### Automated Backend Tests
+
+The backend includes automated API tests using Node.js's built-in test runner.
+
+Run the tests from the `Backend` directory:
+
+```bash
+npm test
+
 
 ## Screenshots
 
@@ -239,16 +246,39 @@ CodeZero was used as an AI-assisted code review tool to analyze the existing Lib
 
 CodeZero was used for codebase analysis and recommendations. These three review activities did not automatically modify project files. Findings were reviewed separately, and no suggested change is claimed as implemented unless independently verified.
 
+
+## 2. Add a Backend Reliability Improvements section
+
+Place this immediately after the CodeZero-Assisted Development section and before Future Improvements.
+
+```markdown
+## Backend Reliability Improvements
+
+Following the code review, the backend was updated to improve request validation, authentication handling, and API reliability.
+
+Implemented improvements include:
+
+- Added server-side validation for authentication and book-management requests.
+- Added handling for invalid MongoDB ObjectIds.
+- Improved handling of duplicate registration attempts.
+- Added validation for partial book updates.
+- Improved API error responses for invalid requests.
+- Added rate limiting to the login endpoint.
+- Added automated API tests using Node.js's built-in test runner.
+- Added an environment variable example file for backend configuration.
+
+The existing React frontend was retained without a frontend rewrite.
+
 ## Future Improvements
 
+- Automated frontend tests
 - Frontend registration page
-- Automated backend and frontend tests
 - Pagination and sorting
-- Improved input validation and error handling
 - Book borrowing and return workflows
+- Additional authorization features
 
 ---
 
 **Project:** Library Management System  
 **Architecture:** MERN Stack  
-**Status:** Locally running; core authentication and book-management workflows manually tested.
+**Status:** Locally tested; backend automated tests passing; core authentication and book-management workflows verified.
